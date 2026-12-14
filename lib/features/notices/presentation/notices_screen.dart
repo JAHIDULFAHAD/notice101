@@ -276,19 +276,26 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
             value: _MenuItem.failLoad,
             child: Text('menu.debug_fail_load'.tr()),
           ),
-          CheckedPopupMenuItem(
+          PopupMenuItem(
             value: _MenuItem.failSave,
-            checked: flags.failNextSave,
-            child: Text('menu.debug_fail_save'.tr()),
+            child: Text(
+              _debugLabel('menu.debug_fail_save', flags.failNextSave),
+            ),
           ),
-          CheckedPopupMenuItem(
+          PopupMenuItem(
             value: _MenuItem.emptyResponse,
-            checked: flags.emptyResponse,
-            child: Text('menu.debug_empty'.tr()),
+            child: Text(_debugLabel('menu.debug_empty', flags.emptyResponse)),
           ),
         ],
       ],
     );
+  }
+
+  /// Plain items (no checkbox) so all debug items line up.
+  /// A switch that is on gets "(on)" after its name.
+  String _debugLabel(String key, bool isOn) {
+    final label = key.tr();
+    return isOn ? 'menu.debug_on'.tr(args: [label]) : label;
   }
 
   void _onMenu(_MenuItem item) {

@@ -57,6 +57,7 @@
     "light_mode": "Light mode",
     "debug_fail_load": "Debug: reload and fail once",
     "debug_fail_save": "Debug: fail next save",
-    "debug_empty": "Debug: empty response"
+    "debug_empty": "Debug: empty response",
+    "debug_on": "{} (on)"
   }
 }
