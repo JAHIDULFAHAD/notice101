@@ -7,7 +7,6 @@ part 'debug_flags.g.dart';
 class DebugFlags {
   bool failNextLoad = false;
   bool failNextSave = false;
-  bool emptyResponse = false;
 }
 
 @Riverpod(keepAlive: true)

@@ -1,11 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/debug/debug_flags.dart';
-import '../../../core/settings/theme_mode_provider.dart';
 import '../../../core/theme/app_theme.dart';
 import '../domain/notice.dart';
 import 'notice_filter.dart';
@@ -16,7 +14,7 @@ import 'widgets/notice_filter_bar.dart';
 import 'widgets/notice_skeleton_list.dart';
 import 'widgets/unread_badge.dart';
 
-enum _MenuItem { language, theme, failLoad, failSave, emptyResponse }
+enum _DebugAction { failLoad, failSave }
 
 class NoticesScreen extends ConsumerStatefulWidget {
   const NoticesScreen({super.key});
@@ -59,7 +57,7 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
               onPressed: feed.unreadCount > 0 ? _markAllRead : null,
               child: Text('notices.mark_all_read'.tr()),
             ),
-          _buildMenu(),
+          if (kDebugMode) _buildDebugMenu(),
         ],
       ),
       body: noticesAsync.when(
@@ -137,7 +135,6 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
                           isRead: !notice.isRead,
                           offerUndo: true,
                         ),
-                        onLinkTap: _copyLink,
                       );
                     },
                   ),
@@ -230,11 +227,6 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
     }
   }
 
-  Future<void> _copyLink(String link) async {
-    await Clipboard.setData(ClipboardData(text: link));
-    if (mounted) _showSnack('notices.link_copied'.tr());
-  }
-
   void _showSnack(
     String message, {
     String? actionLabel,
@@ -253,69 +245,39 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
       );
   }
 
-  Widget _buildMenu() {
+  /// Debug switches from the brief: make the next load or save fail once.
+  /// Only shown in debug builds.
+  Widget _buildDebugMenu() {
     final flags = ref.read(debugFlagsProvider);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return PopupMenuButton<_MenuItem>(
+    return PopupMenuButton<_DebugAction>(
       tooltip: 'menu.more'.tr(),
-      onSelected: _onMenu,
+      onSelected: _onDebugAction,
       itemBuilder: (_) => [
         PopupMenuItem(
-          value: _MenuItem.language,
-          child: Text('menu.language'.tr()),
+          value: _DebugAction.failLoad,
+          child: Text('menu.debug_fail_load'.tr()),
         ),
         PopupMenuItem(
-          value: _MenuItem.theme,
-          child: Text(isDark ? 'menu.light_mode'.tr() : 'menu.dark_mode'.tr()),
+          value: _DebugAction.failSave,
+          child: Text(
+            flags.failNextSave
+                ? 'menu.debug_on'.tr(args: ['menu.debug_fail_save'.tr()])
+                : 'menu.debug_fail_save'.tr(),
+          ),
         ),
-        // Debug switches are only in debug builds.
-        if (kDebugMode) ...[
-          const PopupMenuDivider(),
-          PopupMenuItem(
-            value: _MenuItem.failLoad,
-            child: Text('menu.debug_fail_load'.tr()),
-          ),
-          PopupMenuItem(
-            value: _MenuItem.failSave,
-            child: Text(
-              _debugLabel('menu.debug_fail_save', flags.failNextSave),
-            ),
-          ),
-          PopupMenuItem(
-            value: _MenuItem.emptyResponse,
-            child: Text(_debugLabel('menu.debug_empty', flags.emptyResponse)),
-          ),
-        ],
       ],
     );
   }
 
-  /// Plain items (no checkbox) so all debug items line up.
-  /// A switch that is on gets "(on)" after its name.
-  String _debugLabel(String key, bool isOn) {
-    final label = key.tr();
-    return isOn ? 'menu.debug_on'.tr(args: [label]) : label;
-  }
-
-  void _onMenu(_MenuItem item) {
+  void _onDebugAction(_DebugAction action) {
     final flags = ref.read(debugFlagsProvider);
-    switch (item) {
-      case _MenuItem.language:
-        final isBangla = context.locale.languageCode == 'bn';
-        context.setLocale(Locale(isBangla ? 'en' : 'bn'));
-      case _MenuItem.theme:
-        ref
-            .read(appThemeModeProvider.notifier)
-            .toggle(Theme.of(context).brightness);
-      case _MenuItem.failLoad:
+    switch (action) {
+      case _DebugAction.failLoad:
         flags.failNextLoad = true;
         ref.invalidate(noticesControllerProvider);
-      case _MenuItem.failSave:
+      case _DebugAction.failSave:
         setState(() => flags.failNextSave = !flags.failNextSave);
-      case _MenuItem.emptyResponse:
-        flags.emptyResponse = !flags.emptyResponse;
-        ref.invalidate(noticesControllerProvider);
     }
   }
 }

@@ -13,7 +13,6 @@ class NoticeCard extends StatelessWidget {
     required this.expanded,
     required this.onTap,
     required this.onSwipe,
-    required this.onLinkTap,
   });
 
   final Notice notice;
@@ -21,7 +20,6 @@ class NoticeCard extends StatelessWidget {
   final bool expanded;
   final VoidCallback onTap;
   final VoidCallback onSwipe;
-  final ValueChanged<String> onLinkTap;
 
   @override
   Widget build(BuildContext context) {
@@ -94,13 +92,12 @@ class NoticeCard extends StatelessWidget {
                     Text(notice.body(lang), style: theme.textTheme.bodyMedium),
                     if (notice.link != null) ...[
                       SizedBox(height: spacing.sm),
-                      ActionChip(
+                      Chip(
                         avatar: Icon(
                           Icons.attach_file,
                           size: context.sizes.smallIcon,
                         ),
                         label: Text('notices.attachment'.tr()),
-                        onPressed: () => onLinkTap(notice.link!),
                       ),
                     ],
                   ],

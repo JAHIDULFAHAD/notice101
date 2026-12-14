@@ -11,8 +11,7 @@ class UnreadBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final spacing = context.spacing;
-    final locale = context.locale.toString();
-    final label = NumberFormat.decimalPattern(locale).format(count);
+    final label = '$count';
 
     return Semantics(
       label: 'notices.unread_count'.tr(args: [label]),

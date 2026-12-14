@@ -66,10 +66,8 @@ class MockNoticeAdapter implements HttpClientAdapter {
           ? _notices!.where((n) => n['is_read'] == false).toList()
           : _notices!;
 
-      // Empty state: use the "empty response" switch in the debug menu,
-      // or comment out the real response by uncommenting this line:
+      // Empty state: comment out the real response by uncommenting this line.
       // list = [];
-      if (flags.emptyResponse) list = [];
 
       return _json({'server_time': _serverTime, 'notices': list});
     }

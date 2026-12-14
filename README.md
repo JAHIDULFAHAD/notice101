@@ -13,11 +13,10 @@ dart run build_runner build --delete-conflicting-outputs   # only if you change 
 flutter run
 ```
 
-Tests and checks:
+Check:
 
 ```bash
 flutter analyze
-flutter test
 ```
 
 The generated files (`*.g.dart`, `*.freezed.dart`) are committed so the app runs
@@ -30,12 +29,14 @@ The first load always takes **5 seconds** so the skeleton is visible.
 | State | How to see it |
 | --- | --- |
 | Loading | Open the app (5 s skeleton) |
-| Empty | `⋮` menu → *Debug: empty response*, or uncomment `// list = [];` in `mock_notice_adapter.dart` |
+| Empty | Uncomment `// list = [];` in `mock_notice_adapter.dart` (comments out the real response) |
 | Error | Turn off wifi and open the app / press Retry. Or `⋮` → *Debug: reload and fail once* |
 | Save failed (rollback) | `⋮` → *Debug: fail next save*, then tap an unread notice |
 | All caught up | Unread chip → *Mark all read* |
 
-Debug items only show in debug builds.
+The `⋮` debug menu only shows in debug builds.
+
+Language (English / Bangla) and light / dark follow the phone's settings.
 
 ## Project structure
 
@@ -46,7 +47,6 @@ lib/
   core/
     debug/                  debug switches (fail next load/save, empty)
     router/                 go_router (one route)
-    settings/               light / dark toggle
     storage/                SharedPreferences provider
     theme/                  palette, spacing, ThemeExtensions
   features/notices/
@@ -83,7 +83,7 @@ assets/
 - **Unread without colour alone.** Unread cards have a bold title, a dot + the word
   "New", a stronger border, and a screen reader label. Read cards fade to 55%.
 - **Time labels use `server_time`** from the response, not the phone clock, so
-  "2 h ago" is stable with mock data. Numbers are shown in Bangla digits in Bangla.
+  "2 h ago" is stable with mock data.
 - **Riverpod 3 auto retry is turned off** (`retry: (_, _) => null`) so the error
   view and the manual Retry button behave as the brief asks.
 - **`material_ui` instead of `package:flutter/material.dart`.** Flutter 3.50
@@ -98,23 +98,23 @@ assets/
 
 ## Bonus done
 
-- Category filter chips (Exams / Classes / General)
-- Swipe left or right to mark read / unread, with Undo
-- Attachment chip when a notice has a link (copies the link)
+- Category filter chips (Exams / Classes, as in the wireframe)
+- Swipe left or right to mark read / unread, with Undo. Marking unread needs
+  one call that is not in the brief's table, `POST /notices/{id}/unread`, so the
+  mock has it.
+- Attachment chip when a notice has a link
 
 ## What I cut
 
-- The attachment chip copies the link instead of opening it (didn't want to add
-  `url_launcher` and its platform setup for mock links).
-- Theme and language choice are not saved between launches.
-- No widget/golden tests, only unit tests for the controller and the mock API.
+- Only what the brief asks for. No in-app language or theme switch (both follow
+  the phone), no extra chips, no tests.
+- The attachment chip only shows that there is a link. It doesn't open it.
 - The brief's sample uses `published_at: "09:45:00"`. I used full ISO dates so
   "Yesterday" / "Mon" can be worked out.
 
 ## With more time
 
-- Widget tests for the expand, rollback snackbar and empty states
-- Save theme and language in SharedPreferences
+- Unit and widget tests for the controller, rollback and empty states
 - Queue failed saves and retry them when the connection comes back
 - Pagination and real push for new notices
 - Open attachments with `url_launcher`

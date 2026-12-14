@@ -4,8 +4,7 @@ enum NoticeFilter {
   all('filter.all'),
   unread('filter.unread'),
   exams('category.exams'),
-  classes('category.classes'),
-  general('category.general');
+  classes('category.classes');
 
   const NoticeFilter(this.labelKey);
 
@@ -20,7 +19,6 @@ enum NoticeFilter {
       NoticeFilter.unread => !notice.isRead || notice.id == keepId,
       NoticeFilter.exams => notice.category == NoticeCategory.exams,
       NoticeFilter.classes => notice.category == NoticeCategory.classes,
-      NoticeFilter.general => notice.category == NoticeCategory.general,
     };
   }
 }

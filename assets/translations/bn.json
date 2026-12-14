@@ -7,8 +7,7 @@
     "new_tag": "নতুন",
     "unread_semantics": "অপঠিত নোটিশ",
     "read_semantics": "পড়া নোটিশ",
-    "attachment": "সংযুক্তি",
-    "link_copied": "লিংক কপি হয়েছে"
+    "attachment": "সংযুক্তি"
   },
   "filter": {
     "all": "সব",
@@ -52,12 +51,8 @@
   },
   "menu": {
     "more": "আরও অপশন",
-    "language": "English",
-    "dark_mode": "ডার্ক মোড",
-    "light_mode": "লাইট মোড",
     "debug_fail_load": "ডিবাগ: রিলোড করে একবার ব্যর্থ",
     "debug_fail_save": "ডিবাগ: পরের সেভ ব্যর্থ",
-    "debug_empty": "ডিবাগ: খালি রেসপন্স",
     "debug_on": "{} (চালু)"
   }
 }

@@ -1,22 +1,21 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/router/app_router.dart';
-import 'core/settings/theme_mode_provider.dart';
 import 'core/theme/app_theme.dart';
 
-class NoticeApp extends ConsumerWidget {
+class NoticeApp extends StatelessWidget {
   const NoticeApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return MaterialApp.router(
       onGenerateTitle: (_) => 'app_title'.tr(),
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
-      themeMode: ref.watch(appThemeModeProvider),
+      // Light or dark follows the phone's setting.
+      themeMode: ThemeMode.system,
       // material_ui has its own Material localizations. They go first, because
       // Flutter uses the first delegate it finds for each type.
       localizationsDelegates: [

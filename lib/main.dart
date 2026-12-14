@@ -35,6 +35,8 @@ Future<void> main() async {
         supportedLocales: const [Locale('en'), Locale('bn')],
         path: 'assets/translations',
         fallbackLocale: const Locale('en'),
+        // Language follows the phone's setting.
+        saveLocale: false,
         child: const NoticeApp(),
       ),
     ),
