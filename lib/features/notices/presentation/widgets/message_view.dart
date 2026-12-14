@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_theme.dart';
 
@@ -32,9 +32,13 @@ class MessageView extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           CircleAvatar(
-            radius: 36,
+            radius: context.sizes.messageIconRadius,
             backgroundColor: iconBackground,
-            child: Icon(icon, size: 32, color: context.appColors.mutedText),
+            child: Icon(
+              icon,
+              size: context.sizes.messageIcon,
+              color: context.appColors.mutedText,
+            ),
           ),
           SizedBox(height: spacing.lg),
           Text(

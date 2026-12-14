@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_theme.dart';
 
@@ -28,7 +28,10 @@ class _NoticeSkeletonListState extends State<NoticeSkeletonList>
     final spacing = context.spacing;
 
     return FadeTransition(
-      opacity: Tween<double>(begin: 0.45, end: 1).animate(_controller),
+      opacity: Tween<double>(
+        begin: context.sizes.skeletonMinOpacity,
+        end: 1,
+      ).animate(_controller),
       child: ListView.separated(
         physics: const NeverScrollableScrollPhysics(),
         padding: EdgeInsets.all(spacing.lg),
@@ -47,6 +50,7 @@ class _SkeletonRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final spacing = context.spacing;
     final color = context.appColors.skeleton;
+    final sizes = context.sizes;
 
     Widget box(double width, double height) => Container(
       width: width,
@@ -59,15 +63,15 @@ class _SkeletonRow extends StatelessWidget {
 
     return Row(
       children: [
-        box(48, 48),
+        box(sizes.skeletonBox, sizes.skeletonBox),
         SizedBox(width: spacing.md),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              box(double.infinity, 12),
+              box(double.infinity, sizes.skeletonLine),
               SizedBox(height: spacing.sm),
-              box(110, 12),
+              box(sizes.skeletonShortLine, sizes.skeletonLine),
             ],
           ),
         ),

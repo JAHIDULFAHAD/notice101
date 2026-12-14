@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/router/app_router.dart';
@@ -17,7 +17,12 @@ class NoticeApp extends ConsumerWidget {
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: ref.watch(appThemeModeProvider),
-      localizationsDelegates: context.localizationDelegates,
+      // material_ui has its own Material localizations. They go first, because
+      // Flutter uses the first delegate it finds for each type.
+      localizationsDelegates: [
+        ...GlobalMaterialLocalizations.delegates,
+        ...context.localizationDelegates,
+      ],
       supportedLocales: context.supportedLocales,
       locale: context.locale,
       routerConfig: appRouter,

@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
+import 'app_sizes.dart';
 import 'app_spacing.dart';
 
 class AppTheme {
@@ -32,7 +33,7 @@ class AppTheme {
     return ThemeData(
       colorScheme: scheme,
       scaffoldBackgroundColor: scheme.surface,
-      extensions: [colors, spacing],
+      extensions: [colors, spacing, const AppSizes()],
       appBarTheme: AppBarTheme(
         backgroundColor: scheme.surface,
         foregroundColor: scheme.onSurface,
@@ -66,4 +67,5 @@ class AppTheme {
 extension ThemeX on BuildContext {
   AppSpacing get spacing => Theme.of(this).extension<AppSpacing>()!;
   AppColors get appColors => Theme.of(this).extension<AppColors>()!;
+  AppSizes get sizes => Theme.of(this).extension<AppSizes>()!;
 }

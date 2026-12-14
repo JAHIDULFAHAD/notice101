@@ -5,7 +5,7 @@ unread ones stand out, tap a notice to open it in place and it gets marked as re
 
 ## How to run
 
-Needs Flutter stable (tested with 3.41, Dart 3.11).
+Needs Flutter stable (tested with 3.50.3, Dart 3.14).
 
 ```bash
 flutter pub get
@@ -86,6 +86,13 @@ assets/
   "2 h ago" is stable with mock data. Numbers are shown in Bangla digits in Bangla.
 - **Riverpod 3 auto retry is turned off** (`retry: (_, _) => null`) so the error
   view and the manual Retry button behave as the brief asks.
+- **`material_ui` instead of `package:flutter/material.dart`.** Flutter 3.50
+  deprecates the built-in material library. The app imports `material_ui`, and
+  its `GlobalMaterialLocalizations.delegates` are listed before
+  easy_localization's delegates in `app.dart`.
+- **No magic numbers in widgets.** Colours come from `AppColors`, spacing from
+  `AppSpacing`, and fixed sizes (icon box, dot, skeleton) from `AppSizes`. All
+  three are `ThemeExtension`s.
 - **Saves take 0.8 s, loads 5 s.** The brief asks for a 5 s load. Making every
   save wait 5 s felt too slow, and 0.8 s is still enough to see the rollback.
 
@@ -119,7 +126,7 @@ See [`screenshots/`](screenshots): loading, list, opened notice, save failed
 
 ## iOS note
 
-With Xcode 27 + Flutter 3.41 the iOS target needs 15.0 and the x86_64 simulator
+With Xcode 27 the iOS target needs 15.0 and the x86_64 simulator
 slice is excluded (already set in `Podfile` and the Xcode project). If the build
 fails with *"resource fork, Finder information, or similar detritus not allowed"*,
 the project is probably inside an iCloud-synced folder; move it out or run

@@ -39,7 +39,7 @@ abstract class _$NoticesController extends $AsyncNotifier<NoticeFeed> {
   FutureOr<NoticeFeed> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<NoticeFeed>, NoticeFeed>;
     final element =
         ref.element
@@ -49,6 +49,6 @@ abstract class _$NoticesController extends $AsyncNotifier<NoticeFeed> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

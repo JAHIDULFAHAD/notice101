@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../domain/notice.dart';
@@ -37,7 +37,7 @@ class NoticeCard extends StatelessWidget {
 
     final card = AnimatedOpacity(
       // Read notices fade back so unread ones stand out.
-      opacity: unread || expanded ? 1 : 0.55,
+      opacity: unread || expanded ? 1 : context.sizes.readOpacity,
       duration: const Duration(milliseconds: 250),
       child: Material(
         color: theme.colorScheme.surface,
@@ -95,7 +95,10 @@ class NoticeCard extends StatelessWidget {
                     if (notice.link != null) ...[
                       SizedBox(height: spacing.sm),
                       ActionChip(
-                        avatar: const Icon(Icons.attach_file, size: 18),
+                        avatar: Icon(
+                          Icons.attach_file,
+                          size: context.sizes.smallIcon,
+                        ),
                         label: Text('notices.attachment'.tr()),
                         onPressed: () => onLinkTap(notice.link!),
                       ),
@@ -143,13 +146,17 @@ class _CategoryIcon extends StatelessWidget {
     };
 
     return Container(
-      width: 40,
-      height: 40,
+      width: context.sizes.iconBox,
+      height: context.sizes.iconBox,
       decoration: BoxDecoration(
         color: context.appColors.iconBackground,
         borderRadius: BorderRadius.circular(context.spacing.sm),
       ),
-      child: Icon(icon, size: 22, color: Theme.of(context).colorScheme.primary),
+      child: Icon(
+        icon,
+        size: context.sizes.icon,
+        color: Theme.of(context).colorScheme.primary,
+      ),
     );
   }
 }
@@ -168,8 +175,8 @@ class _NewTag extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 8,
-            height: 8,
+            width: context.sizes.dot,
+            height: context.sizes.dot,
             decoration: BoxDecoration(color: color, shape: BoxShape.circle),
           ),
           SizedBox(width: context.spacing.xs),

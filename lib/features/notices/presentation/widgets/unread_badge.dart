@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_theme.dart';
 
@@ -23,7 +23,10 @@ class UnreadBadge extends StatelessWidget {
             ScaleTransition(scale: animation, child: child),
         child: Container(
           key: ValueKey(count),
-          padding: EdgeInsets.symmetric(horizontal: spacing.sm, vertical: 2),
+          padding: EdgeInsets.symmetric(
+            horizontal: spacing.sm,
+            vertical: context.sizes.badgeVerticalPadding,
+          ),
           decoration: BoxDecoration(
             color: context.appColors.unread,
             borderRadius: BorderRadius.circular(spacing.radius),
