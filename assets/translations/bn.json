@@ -1,0 +1,62 @@
+{
+  "app_title": "নোটিশ ১০১",
+  "notices": {
+    "title": "নোটিশ",
+    "mark_all_read": "সব পড়া হয়েছে",
+    "unread_count": "{}টি অপঠিত",
+    "new_tag": "নতুন",
+    "unread_semantics": "অপঠিত নোটিশ",
+    "read_semantics": "পড়া নোটিশ",
+    "attachment": "সংযুক্তি",
+    "link_copied": "লিংক কপি হয়েছে"
+  },
+  "filter": {
+    "all": "সব",
+    "unread": "অপঠিত"
+  },
+  "category": {
+    "exams": "পরীক্ষা",
+    "classes": "ক্লাস",
+    "general": "সাধারণ"
+  },
+  "time": {
+    "just_now": "এইমাত্র",
+    "minutes_ago": "{} মিনিট আগে",
+    "hours_ago": "{} ঘণ্টা আগে",
+    "yesterday": "গতকাল"
+  },
+  "empty": {
+    "title": "এখনো কোনো নোটিশ নেই",
+    "message": "স্কুলের নতুন নোটিশ এখানে দেখা যাবে",
+    "caught_up_title": "সব নোটিশ পড়া হয়ে গেছে",
+    "caught_up_message": "এই মুহূর্তে কোনো অপঠিত নোটিশ নেই।",
+    "category_title": "এখানে এখনো কিছু নেই",
+    "category_message": "এই বিভাগের নোটিশ এখানে দেখা যাবে।"
+  },
+  "error": {
+    "title": "নোটিশ লোড করা যায়নি",
+    "message": "ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
+    "retry": "আবার চেষ্টা করুন",
+    "refresh_failed": "রিফ্রেশ করা যায়নি। আগের নোটিশগুলো দেখানো হচ্ছে।"
+  },
+  "save": {
+    "mark_read_failed": "পড়া হয়েছে চিহ্নিত করা যায়নি",
+    "mark_unread_failed": "অপঠিত চিহ্নিত করা যায়নি",
+    "mark_all_failed": "সব পড়া হয়েছে চিহ্নিত করা যায়নি",
+    "retry": "আবার",
+    "marked_read": "পড়া হয়েছে চিহ্নিত হলো",
+    "marked_unread": "অপঠিত চিহ্নিত হলো",
+    "undo": "ফেরত",
+    "swipe_read": "পড়া হয়েছে",
+    "swipe_unread": "অপঠিত"
+  },
+  "menu": {
+    "more": "আরও অপশন",
+    "language": "English",
+    "dark_mode": "ডার্ক মোড",
+    "light_mode": "লাইট মোড",
+    "debug_fail_load": "ডিবাগ: রিলোড করে একবার ব্যর্থ",
+    "debug_fail_save": "ডিবাগ: পরের সেভ ব্যর্থ",
+    "debug_empty": "ডিবাগ: খালি রেসপন্স"
+  }
+}
