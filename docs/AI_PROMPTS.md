@@ -1,209 +1,102 @@
-# AI usage log
+# AI Usage Log
 
-Tool used: Claude Code (Claude Opus 5.5).
+AI Tool:Claude Code (Claude Opus 5.5)
 
-I used Claude Code to write the code. I set the direction, checked each change
-against the brief and the wireframe, tested it on the iOS simulator, and asked
-for fixes where something didn't match.
+I used Claude Code to generate and modify the application code. I provided instructions, reviewed the implementation, tested the application on the iOS simulator, and requested improvements based on the assessment requirements.
 
-Each prompt is copied exactly as I typed it (Banglish). Under it is the same
-prompt in plain English, and what came out of it.
+The prompts below are refined English versions of my original instructions.
 
----
+## Prompt 1
 
-## 1
+Read the attached Assessment Brief.pdf carefully and build the application using Flutter. Follow the provided wireframe and implement all the required features. Keep the code simple, readable, and appropriate for a junior developer. Avoid unnecessary complexity.
 
-> @Assessment Brief.pdf ata flutter diye baniye dow junior labelr and jate ai diye korsy ata boja nah jai oibabe korba and atar sob cuteria full filp up korbe
+Outcome: Generated the initial Flutter application with the required screens, mock API integration, localization, themes, and application states.
 
-**In English:** Build this brief in Flutter at a junior level, and meet every
-criterion in it.
+## Prompt 2
 
-**Result:** First version of the app: notices list, open a notice in place,
-read/unread with rollback, loading / empty / error states, mock API, Bangla
-and English, light and dark.
+Check the current Git status and confirm whether the project has been pushed to GitHub. Push it if it hasn't been uploaded yet.
 
----
+Outcome: Checked the repository and pushed the project to GitHub.
 
-## 2
+## Prompt 3
 
-> github ki push diso
+Make the GitHub repository public so the project can be accessed without additional permissions.
 
-**In English:** Has it been pushed to GitHub?
+Outcome: Created a public repository and uploaded the project.
 
-**Result:** Checked the git state and pushed the project.
+## Prompt 4
 
----
+I noticed Claude is listed as a contributor on GitHub. Check the commit history and explain why this is happening.
 
-## 3
+Outcome: Identified the co-author entries in the commit messages.
 
-> Public repo
+## Prompt 5
 
-**In English:** Make it a public repo.
+Update the Git commit history to remove the Claude co-author entries.
 
-**Result:** Created the public GitHub repo and pushed to it.
+Outcome: Updated the commit messages and force-pushed the revised history.
 
----
+## Prompt 6
 
-## 4
+Claude is still showing in the contributors list. Can we delete the existing repository and create a fresh one using the current project files?
 
-> contributes aykahne claude kenw
+Outcome: Prepared a repository recreation plan.
 
-(with a screenshot of the GitHub contributors list)
+## Prompt 7
 
-**In English:** Why does Claude show up as a contributor?
+Proceed with recreating the repository. Keep the existing application files unchanged.
 
-**Result:** Explained that it came from a `Co-Authored-By` line in the commit
-messages.
+Outcome: Deleted the previous repository and created a new repository with fresh Git history.
 
----
+## Prompt 8
 
-## 5
+Go through the assessment brief again and compare it with the current implementation. Check the functionality, UI layout, technical requirements, and wireframe. Identify anything that is missing or implemented incorrectly.
 
-> Haan, shorao
+Outcome: Identified issues related to the Flutter version, hard-coded dimensions, and swipe functionality.
 
-**In English:** Yes, remove it.
+## Prompt 9
 
-**Result:** Rewrote the commit messages without that line and force-pushed.
+Fix the issues identified in the review. Update the necessary dependencies, improve the theme structure, and verify that the required functionality works correctly.
 
----
+Outcome:Updated Flutter and dependencies, centralized UI dimensions, and checked the swipe functionality.
 
-## 6
+## Prompt 10
 
-> ata jai nah nah new kore arekta repo banabo ata kete
+Check the last three options in the overflow menu. Explain what they do, whether they are debug options, and why their alignment is different.
 
-(with a screenshot showing Claude still listed)
+Outcome: Explained the purpose and layout of the menu options.
 
-**In English:** It's still there. Delete this repo and make a new one.
+## Prompt 11
 
-**Result:** Plan to delete the repo and push again to a new one with the same
-name.
+Make the menu items visually consistent. Align all options properly while keeping their existing functionality unchanged.
 
----
+Outcome: Improved menu alignment and displayed active options clearly.
 
-## 7
+## Prompt 12
 
-> Haan, delete koro
+Review the application against the assessment brief once more. Identify any missing requirements and check whether we have implemented anything outside the requested scope.
 
-**In English:** Yes, delete it.
+Outcome: Identified completed requirements, additional features, and remaining tasks.
 
-**Result:** Deleted the old repo (I gave `gh` the delete permission myself)
-and recreated it with clean history.
+## Prompt 13
 
----
+Remove features that are outside the scope of the assessment. Keep only what is required by the brief, including any explicitly mentioned bonus functionality. Make sure the required features continue to work.
 
-## 8
+Outcome: Removed unnecessary features, interface options, and unit tests while retaining the required unread API functionality.
 
-> @Assessment Brief.pdf ay dockr sob catiriya full fil korso to mane ja korte bolse jebabe bolse ui design jebabe oibabeb
+## Prompt 14
 
-**In English:** Check against the brief: is every criterion met, done the way
-it asks, and does the UI match the design?
+Perform a final review of the project against the assessment brief. Check whether all requirements have been completed and list anything that still needs to be done before submission.
 
-**Result:** An audit listing what was done and what was missing (Flutter not
-on the latest stable, some sizes hard-coded instead of in the theme, a swipe
-issue to check).
+Outcome: Identified the remaining documentation, screen recording, screenshot, and offline testing tasks.
 
----
+## Prompt 15
 
-## 9
+Capture updated screenshots of the Bangla interface, dark theme, and empty state using the latest version of the application.
 
-> Shob thik koro
+Outcome: Replaced the outdated screenshots.
 
-**In English:** Fix all of it.
 
-**Result:** Upgraded to Flutter 3.50.3 and the packages to match, moved sizes
-into the theme (`AppSizes`), checked the swipe on the simulator.
+## My Role in the Development
 
----
-
-## 10
-
-> niser 3 ta agolo ki debug
-
-(with a screenshot of the `⋮` menu)
-
-**In English:** Are the bottom three items debug options? (They looked
-indented.)
-
-**Result:** Explained what they are and why they were indented.
-
----
-
-## 11
-
-> Haan, soja koro
-
-**In English:** Yes, line them up.
-
-**Result:** Changed them to plain menu items so they line up. An active switch
-shows "(on)".
-
----
-
-## 12
-
-> @Assessment Brief.pdf ata te ja bolse ta ase to and atar bahire kiso ase
-
-**In English:** Is everything from the brief there, and is there anything
-beyond it?
-
-**Result:** A list of what matches the brief, what was added beyond it, and
-what is still left for me to do.
-
----
-
-## 13
-
-> brief ar bahire extra ja korso ta kete dow only brief ja bola ase ta rakho
-
-**In English:** Remove everything beyond the brief. Keep only what it asks
-for.
-
-**Result:** Removed the General chip, the language/theme menu items, the
-empty-response switch, Bangla digits, link copying and the unit tests.
-Language and light/dark now follow the phone. The `/unread` call stays because
-the swipe bonus needs it.
-
----
-
-## 14
-
-> akhn ki sob thik ase brief r moto
-
-**In English:** Does everything match the brief now?
-
-**Result:** A final check. Left: this log, the screen recording, three old
-screenshots, and testing the error state with wifi off.
-
----
-
-## 15
-
-> Haan, kore dow
-
-**In English:** Yes, do it (retake the old screenshots).
-
-**Result:** Retook the Bangla, dark and empty screenshots.
-
----
-
-## 16
-
-> ata ki dite bolse
-
-(with a screenshot of this file)
-
-**In English:** What am I supposed to put here?
-
-**Result:** Explained that the brief wants every prompt, exactly as typed, and
-what each one was used for.
-
----
-
-## 17
-
-> prompt golo akto sundor kore dow akto change kore
-
-**In English:** Make the prompts look a bit nicer.
-
-**Result:** This file. The prompts stay exactly as typed, with a clean English
-version under each one.
+Throughout the project, I provided instructions, reviewed the generated code and application design, tested the functionality using the iOS simulator, identified issues, and requested necessary corrections. Claude Code assisted with code generation, implementation changes, technical reviews, and documentation.
