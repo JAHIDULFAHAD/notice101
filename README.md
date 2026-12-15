@@ -119,6 +119,11 @@ assets/
 - Pagination and real push for new notices
 - Open attachments with `url_launcher`
 
+## Screen recording
+
+[`screenshots/demo.mp4`](screenshots/demo.mp4) (about 30 s): loading, open a
+notice, swipe with Undo, save failed with rollback, mark all read.
+
 ## Screenshots
 
 See [`screenshots/`](screenshots): loading, list, opened notice, save failed

@@ -238,6 +238,9 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
         SnackBar(
           content: Text(message),
           duration: const Duration(seconds: 4),
+          // Snackbars with an action stay on screen by default. Let them
+          // close after the duration like the others.
+          persist: false,
           action: actionLabel == null
               ? null
               : SnackBarAction(label: actionLabel, onPressed: onAction!),
