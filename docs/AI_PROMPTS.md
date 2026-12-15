@@ -8,7 +8,7 @@ The prompts below are refined English versions of my original instructions.
 
 ## Prompt 1
 
-Read the attached Assessment Brief.pdf carefully and build the application using Flutter. Follow the provided wireframe and implement all the required features. Keep the code simple, readable, and appropriate for a junior developer. Avoid unnecessary complexity.
+Read the attached Assessment Brief.pdf carefully and build the application using Flutter. Follow the provided wireframe and implement all the required features. Keep the code simple, readable, and appropriate. Avoid unnecessary complexity.
 
 Outcome: Generated the initial Flutter application with the required screens, mock API integration, localization, themes, and application states.
 
